@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  auth-service:
+    build: ./src
+    container_name: auth-service
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - REDIS_HOST=redis
+      - SESSION_SECRET=your_secret_key # Замените на случайную строку!
+    depends_on:
+      - redis
+    networks:
+      - auth-net
+
+  redis:
+    image: "redis:7-alpine"
+    container_name: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - auth-net
+
+networks:
+  auth-net:
+    driver: bridge
